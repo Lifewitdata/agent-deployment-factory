@@ -1,0 +1,10 @@
+services:
+  client-agent:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - FACTORY_API_KEY=${FACTORY_API_KEY:-demo-key-change-me}
+      - CLIENT_PACK=${CLIENT_PACK:-data/bluebird-travel}
+    volumes:
+      - ./deployments:/app/deployments
